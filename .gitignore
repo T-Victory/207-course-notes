@@ -4,6 +4,14 @@
 # Maven
 target/
 
+#Project
+team-project/
+
+#Personal Files
+Term Test #2/Crowdmark Test 1.pdf
+Term Test #2/CSC207_Cheat_Sheet.pdf
+Term Test #2/CSC207_Workbook.pdf
+
 # IntelliJ IDEA (regenerated on import — do not commit)
 .idea/
 *.iml

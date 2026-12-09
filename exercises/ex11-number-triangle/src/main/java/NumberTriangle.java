@@ -2,6 +2,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Exercise (Chapter: APIs, JSON, and Files) — reading data from a file into objects.
@@ -109,7 +111,11 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    if (path.isEmpty()) {
+      return this.getRoot();
+    }
+    if (path.charAt(0) == 'r') { return right.retrieve(path.substring(1)); }
+    else { return left.retrieve(path.substring(1)); }
   }
 
   /**
@@ -170,11 +176,12 @@ public class NumberTriangle {
     // TODO: define any variables that you want to use to keep track of things
     //       between iterations of the loop below (for example, the row of
     //       NumberTriangle objects that you built on the previous iteration).
+    List<NumberTriangle[]> rows = new ArrayList<>();
+    String line = br.readLine();
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
 
-    String line = br.readLine();
     while (line != null) {
 
       // Remove this line when you are done; it is here so that the starter code
@@ -185,11 +192,27 @@ public class NumberTriangle {
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
-
+      String[] parts = line.trim().split(" ");
+      NumberTriangle[] row = new NumberTriangle[parts.length];
+      for (int i = 0; i < parts.length; i++) {
+        row[i] = new NumberTriangle(Integer.parseInt(parts[i]));
+      }
+      rows.add(row);
       // read the next line
       line = br.readLine();
     }
     br.close();
+
+    for (int r = rows.size() - 2; r >= 0; r--) {
+      NumberTriangle[] above = rows.get(r);
+      NumberTriangle[] below = rows.get(r + 1);
+      for (int i = 0; i < above.length; i++) {
+        above[i].setLeft(below[i]);
+        above[i].setRight(below[i + 1]);
+      }
+    }
+
+    top = rows.get(0)[0];
     return top;
   }
 
